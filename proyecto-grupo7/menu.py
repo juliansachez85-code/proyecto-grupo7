@@ -1,5 +1,3 @@
-elif opcion == "1":
-    ejecutar_fibonacci()
 def body():
     op = False
     while op == False:

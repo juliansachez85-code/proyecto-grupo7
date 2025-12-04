@@ -14,4 +14,4 @@ def calcular_fibonacci(n):
         return f"Los primeros {n_int} números de Fibonacci son: {serie}"
 
     except ValueError:
-        return "Entrada no válida. Debe ser un número entero."
+        return "Entrada no válida. Debe ser un número entero."0
