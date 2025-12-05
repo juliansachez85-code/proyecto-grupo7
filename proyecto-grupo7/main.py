@@ -1,65 +1,48 @@
-def body():
-    op = False
-    while not op:
-        list_option = [
-            "Cálculo de Fibonacci",
-            "Cálculo del factorial de un número",
-            "Determinar si un número es primo",
-            "Generar la serie de los primeros N números perfectos"
-        ]
+class Fibonacci:
+    def __init__(self):
+        pass
 
-        for i, opcion in enumerate(list_option, 1):
-            print(f"{i}. {opcion}")
-        print("0. Salir")
+    def calcular_n(self, n: int) -> int:
+        if n < 0:
+            raise ValueError("n debe ser entero no negativo")
+        if n == 0:
+            return 0
+        if n == 1:
+            return 1
 
-        try:
-            seleccion = int(input("Seleccione el número del ejercicio que desea ejecutar: "))
-        except ValueError:
-            print("Debe ingresar un número válido.")
-            continue
+        a, b = 0, 1
+        for _ in range(1, n):
+            a, b = b, a + b
+        return b
 
-        options = [opton1_Fibonacci, option2_factorial, opton3_primo, opton4_perfectos]
+    def generar_serie(self, n: int):
+        if n <= 0:
+            raise ValueError("Debe ingresar un número entero positivo")
 
-        if 1 <= seleccion <= len(options):
-            options[seleccion - 1]()
-        elif seleccion == 0:
-            op = True
-            print("Saliendo del programa.")
-        else:
-            print("Opción inválida. Por favor, intente de nuevo.")
+        a, b = 0, 1
+        serie = []
+        for _ in range(n):
+            serie.append(a)
+            a, b = b, a + b
 
-
-def opton1_Fibonacci():
-    print("Cálculo de Fibonacci")
+        return serie
 
 
-def option2_factorial():
-    print("Cálculo del factorial de un número")
-
+def calcular_fibonacci(n):
+    """Calcula e imprime los primeros n números de la serie de Fibonacci."""
     try:
-        n = int(input("Ingrese un número entero positivo: "))
+        n_int = int(n)
+        if n_int <= 0:
+            return "Por favor, ingrese un número entero positivo."
+
+        a, b = 0, 1
+        serie = []
+        for _ in range(n_int):
+            serie.append(a)
+            a, b = b, a + b
+
+        return f"Los primeros {n_int} números de Fibonacci son: {serie}"
+
     except ValueError:
-        print("Debe ingresar un número entero válido.")
-        return
+        return "Entrada no válida. Debe ser un número entero."
 
-    if n < 0:
-        print("Error: el número debe ser positivo.")
-        return
-
-    factorial = 1
-    for i in range(1, n + 1):
-        factorial *= i
-
-    print(f"El factorial de {n} es: {factorial}")
-
-
-def opton3_primo():
-    print("Determinar si un número es primo")
-
-
-def opton4_perfectos():
-    print("Generar la serie de los primeros N números perfectos")
-
-
-if __name__ == "__main__":
-    body()
