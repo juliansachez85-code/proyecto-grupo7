@@ -1,37 +1,30 @@
-from fibonacci import calcular_fibonacci
-def body():
-    op = False
-    while op == False:
-        list_option = ["Cálculo de Fibonacci", 
-        "Cálculo del factorial de un número",
-         "Determinar si un número es primo",
-         "Generar la serie de los primeros N números perfectos"]
-        for i, opcion in enumerate(list_option, 1):
-            print(f"{i}. {opcion}")        
-        print("0. Salir")
-        seleccion = int(input("Seleccione el número del ejercicio que desea ejecutar: "))
+from PRIMOS.primos import opcion_primos
 
-        options = [opton1_Fibonacci, opton2_factorial, opton3_primo, opton4_perfectos]
-        if 1 <= seleccion <= len(options):
-            options[seleccion - 1]()
-        elif seleccion == 0:
-            op = True
+def mostrar_menu():
+    print("1. Fibonacci")
+    print("2. Factorial")
+    print("3. Primos")
+    print("4. Números perfectos")
+    print("5. Salir")
+
+def main():
+    while True:
+        mostrar_menu()
+        opcion = input("Selecciona una opción: ").strip()
+        if opcion == "1":
+            print("Función Fibonacci aún no integrada.")
+        elif opcion == "2":
+            print("Función Factorial aún no integrada.")
+        elif opcion == "3":
+            opcion_primos()
+        elif opcion == "4":
+            print("Función Números Perfectos aún no integrada.")
+        elif opcion == "5":
             print("Saliendo del programa.")
+            break
         else:
-            print("Opción inválida. Por favor, intente de nuevo.")    
-
-def opton1_Fibonacci():
-    print("Cálculo de Fibonacci")
-
-def opton2_factorial():
-    print("Cálculo del factorial de un número")
-
-def opton3_primo():
-    print("Determinar si un número es primo")
-
-def opton4_perfectos():
-    print("Generar la serie de los primeros N números perfectos")
-
+            print("Opción inválida. Intenta de nuevo.")
 
 if __name__ == "__main__":
-   body()
+    main()
+    
