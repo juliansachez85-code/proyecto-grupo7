@@ -1,3 +1,8 @@
+from fibonacci import Fibonacci
+from primo import Primo
+from perfectos import Perfectos
+
+
 def body():
     op = False
     while not op:
@@ -31,6 +36,13 @@ def body():
 
 def opton1_Fibonacci():
     print("Cálculo de Fibonacci")
+    try:
+        num = int(input("Ingrese un número entero: "))
+        fibonacci_instance = Fibonacci()
+        serie = fibonacci_instance.generar_serie(num)
+        print(f"La serie de Fibonacci para {num} es: {serie}")
+    except ValueError:
+        print("Debe ingresar un número entero válido.")
 
 
 def option2_factorial():
@@ -55,10 +67,29 @@ def option2_factorial():
 
 def opton3_primo():
     print("Determinar si un número es primo")
+    try:
+        num = int(input("Ingrese un número entero: "))
+        primo_instance = Primo()
+        if primo_instance.es_primo(num):
+            print(f"{num} es un número primo.")
+        else:
+            print(f"{num} no es un número primo.")
+    except ValueError:
+        print("Debe ingresar un número entero válido.")
 
 
 def opton4_perfectos():
     print("Generar la serie de los primeros N números perfectos")
+    try:
+        n = int(input("Ingrese la cantidad de números perfectos que desea generar: "))
+        if n <= 0:
+            print("Por favor, ingrese un número entero positivo.")
+            return
+        perfectos_instance = Perfectos()
+        serie = perfectos_instance.encontrar_perfectos(n)
+        print(f"Los primeros {n} números perfectos son: {serie}")
+    except ValueError:
+        print("Debe ingresar un número entero válido.")
 
 
 if __name__ == "__main__":
