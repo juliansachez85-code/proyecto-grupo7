@@ -8,6 +8,7 @@ class Menu:
 
     def body(self):
         op = False
+        name = ["Jorge Valencia", "Juan Camilo Garcia Tique", "Jonathan Estiven Correa Londoño", "Julián Sánchez"]
         while not op:
             list_option = [
                 "Cálculo de Fibonacci",
@@ -15,6 +16,10 @@ class Menu:
                 "Determinar si un número es primo",
                 "Generar la serie de los primeros N números perfectos"
             ]
+
+            for j, opcion in enumerate(name, 1):
+                print(f"{j}. {opcion}")
+            print("\n")
 
             for i, opcion in enumerate(list_option, 1):
                 print(f"{i}. {opcion}")
