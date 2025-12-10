@@ -16,21 +16,14 @@ class Fibonacci:
             a, b = b, a + b
         return b
 
-
-def calcular_fibonacci(n):
-    """Genera los primeros n números de la serie de Fibonacci."""
-    try:
-        n_int = int(n)
-        if n_int <= 0:
-            return "Por favor, ingrese un número entero positivo."
+    def generar_serie(self, n: int) -> list:
+        """Genera los primeros n números de la serie de Fibonacci."""
+        if n <= 0:
+            return []
 
         a, b = 0, 1
         serie = []
-        for _ in range(n_int):
+        for _ in range(n):
             serie.append(a)
             a, b = b, a + b
-
-        return f"Los primeros {n_int} números de Fibonacci son: {serie}"
-
-    except ValueError:
-        return "Entrada no válida. Debe ser un número entero."
+        return serie
